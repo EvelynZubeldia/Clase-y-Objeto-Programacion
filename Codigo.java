@@ -1,27 +1,27 @@
-class Espada {
-    String nombre;
-    int poder;
+class Kart {
+    String piloto;
+    int velocidad;
 
-    void mejorar() {
-        poder += 10;
+    void usarChampinon() {
+        velocidad += 20;
     }
 }
 
 class Codigo {
     public static void main(String[] args) {
-        Espada link = new Espada();
-        link.nombre = "Espada Maestra";
-        link.poder = 30;
+        Kart k1 = new Kart();
+        k1.piloto = "Yoshi";
+        k1.velocidad = 100;
 
-        Espada zelda = new Espada();
-        zelda.nombre = "Espada Real";
-        zelda.poder = 20;
+        Kart k2 = new Kart();
+        k2.piloto = "Toad";
+        k2.velocidad = 90;
 
-        link.mejorar();
-        Espada inventario = link;
-        inventario.nombre = "Espada Maestra Despierta";
+        k1.usarChampinon();
+        Kart copia = k1;
+        copia.piloto = "Mario";
 
-        System.out.println(link.nombre + ": " + link.poder);
-        System.out.println(zelda.nombre + ": " + zelda.poder);
+        System.out.println(k1.piloto + ": " + k1.velocidad + " km/h");
+        System.out.println(k2.piloto + ": " + k2.velocidad + " km/h");
     }
 }
