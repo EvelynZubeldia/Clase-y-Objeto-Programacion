@@ -1,0 +1,225 @@
+                        CLASE Y OBJETO- Irene Gomez García & Evelyn Zubeldia González 
+
+Para estos apuntes hemos usado las presentaciones subidos al Canvas, y dos vídeos de youtube, aquí dejo los enlaces:
+
+    https://youtu.be/JP5XGZZ5amI?si=Zv2WBYrujtnxjWWh
+    
+    https://youtu.be/4gpKLeYEe_Y?si=SqSLL70aMgSAqSby
+
+
+1. FUNDAMENTOS DE LA PROGRAMACIÓN ORIENTADA A OBJETOS (POO)
+
+    La Programación Orientada a Objetos (POO) es un paradigma que organiza el código 
+
+    modelando entidades del mundo real mediante clases y objetos. Se sostiene sobre 
+
+    cuatro pilares fundamentales:
+
+        1. Abstracción
+
+        2. Encapsulamiento
+
+        3. Herencia
+
+        4. Polimorfismo
+
+
+
+Sin entender bien qué son las clases y los objetos, ninguno de estos pilares 
+
+puede funcionar.
+
+
+----------------------------------------------
+2. CLASE FRENTE A OBJETO (CONCEPTO BASE)
+
+
+    - CLASE (El molde, plano o plantilla):
+
+        Es una definición abstracta que describe la estructura (atributos) y el 
+
+        comportamiento (métodos) que tendrán los objetos de un tipo concreto.
+
+        * Analogía: Es como un cortador de galletas o los planos de un vehículo; 
+
+        define la forma exacta, pero por sí sola no almacena datos reales ni ocupa 
+
+        espacio en memoria hasta que se fabrica algo con ella.
+
+        * Convención de nombres: Siempre en UpperCamelCase (primera letra de cada 
+
+            palabra en mayúscula), por ejemplo: Kart, Principal.
+
+        * Regla de archivo: Si una clase lleva 'public' delante, el archivo .java 
+
+            debe llamarse exactamente igual que la clase.
+
+
+
+    - OBJETO O INSTANCIA (El ejemplar real):
+
+        Es cada entidad concreta fabricada a partir de una clase (como 'kart1' y 
+
+        'kart2'). Al crearse, reserva su propio hueco en memoria y guarda sus propios 
+
+        valores específicos de forma totalmente independiente al resto de objetos 
+
+        creados con la misma plantilla.
+
+----------------------------------------------
+3. COMPONENTES CLAVE DE UNA CLASE Y SINTAXIS EN JAVA
+
+    Dentro de las llaves { } de nuestra clase 'Kart' encontramos estos elementos:
+
+
+    A- ATRIBUTOS (Variables de instancia / Propiedades):
+
+        Variables declaradas dentro de la clase que describen las características o 
+
+        el estado de cada objeto (en nuestro código: 'piloto' y 'velocidad').
+
+        * Cada objeto tiene su propia copia de los atributos.
+
+        * Valores por defecto: Si no se inicializan explícitamente al crear el objeto 
+
+            con 'new Kart()', Java les asigna un valor automático:
+
+            - Números (int): 0 (ej. 'velocidad' empieza en 0).
+
+            - Booleanos (boolean): false.
+
+            - Referencias / Objetos (String, Kart): null (ej. 'piloto' empieza en null).
+
+
+
+    B- MÉTODOS (Comportamiento / Acciones):
+
+        Funciones dentro de la clase que definen qué puede hacer el objeto (en 
+
+        nuestro código: 'usarChampinon()').
+
+        * Métodos SIN 'static' (de instancia): Pertenecen a cada objeto individual y 
+
+        trabajan solo con los datos de esa instancia concreta. Dentro de ellos, la 
+
+        palabra 'this' hace referencia al objeto que llamó al método ('kart1').
+
+        * Métodos CON 'static': Pertenecen a la clase entera y se llaman usando el 
+
+        nombre de la clase sin crear ningún objeto (ej. Kart.mostrarReglas();).
+
+
+
+    C- CONSTRUCTORES (Mención):
+
+        Métodos especiales que se ejecutan automáticamente en el momento de crear el 
+
+        objeto con 'new' para inicializarlo. Como no escribimos ninguno en 'Kart', 
+
+        Java incluye un constructor por defecto vacío: new Kart().
+
+
+
+    D- MODIFICADORES DE ACCESO (Visibilidad):
+
+        Controlan desde dónde se pueden ver o modificar los atributos y métodos:
+
+            * public: Accesible desde cualquier otra clase sin restricciones.
+
+            * private: Acceso limitado exclusivamente dentro de la propia clase.
+
+            * package-private (sin escribir nada, como en 'class Kart'): Es el nivel por 
+
+                defecto en Java; permite el acceso desde cualquier clase dentro del mismo 
+
+                paquete.
+
+----------------------------------------------
+4. CÓMO CREAR Y USAR OBJETOS (INSTANCIACIÓN Y OPERADOR PUNTO)
+
+    - INSTANCIACIÓN CON 'new':
+
+        Para crear un objeto real a partir de la plantilla se usa la sintaxis:
+
+            NombreClase nombreObjeto = new NombreClase();
+
+        En nuestro código:
+
+            Kart kart1 = new Kart();
+
+            Kart kart2 = new Kart();
+
+
+
+    - OPERADOR PUNTO ( . ):
+
+        Funciona como una ruta para entrar dentro de un objeto concreto y leer o 
+
+        asignar valores a sus atributos, o bien ejecutar sus métodos:
+
+            kart1.piloto = "Yoshi";      // Asigna valor al atributo 'piloto' de kart1
+
+            kart1.velocidad = 100;       // Asigna valor al atributo 'velocidad' de kart1
+
+            kart1.usarChampinon();       // Ejecuta el método solo sobre el objeto kart1
+
+----------------------------------------------
+5. REFERENCIAS EN MEMORIA Y EL VALOR 'null'
+
+    En Java, una variable de tipo objeto (como 'kart1') NO guarda el objeto entero 
+
+    dentro, sino una REFERENCIA (la dirección de memoria donde está alojado).
+
+
+    - Copia de referencia (Kart copia = kart1;):
+
+        Al NO usar el operador 'new', Java NO crea un tercer kart; solo copia la 
+
+        dirección de memoria. Ambas variables ('kart1' y 'copia') apuntan al MISMO 
+
+        objeto físico. Por eso, al hacer 'copia.piloto = "Mario";', también cambia 
+
+        'kart1.piloto' a "Mario".
+
+
+    - El valor 'null':
+
+        Indica ausencia de objeto en una variable de referencia (todavía no apunta a 
+
+        ningún sitio en memoria porque no se ha hecho 'new Kart()').
+
+-------------------------------------------------------------
+6. ERRORES TÍPICOS QUE DEBES EVITAR
+
+    1. Error de compilación (llamar a un método sin 'static' desde la clase):
+
+        Kart.usarChampinon(); -> FALLA al compilar. Un método sin 'static' necesita 
+
+        un objeto concreto delante del punto ('kart1') para saber sobre cuál actuar.
+
+
+
+    2. Error en tiempo de ejecución (NullPointerException):
+
+        Kart kart3 = null;
+
+        kart3.velocidad = 150; -> COMPILA, pero FALLA al ejecutarse. Como 'kart3' 
+
+            vale 'null' (no se hizo 'new Kart()'), no existe objeto en memoria y salta 
+
+            una NullPointerException al usar el punto.
+
+----------------------------------------------------------------------
+7. TABLA RESUMEN DE CONCEPTOS
+
+CONCEPTO       | DEFINICIÓN                                    | EJEMPLO
+---------------+-----------------------------------------------+------------------------
+Clase          | Plano o molde que define atributos y métodos  | class Kart
+Atributo       | Variable dentro de la clase (propiedad)       | String piloto;
+Método         | Función que define el comportamiento          | void usarChampinon()
+Objeto         | Instancia concreta creada a partir de clase   | new Kart()
+Constructor    | Código especial que inicializa al usar 'new'  | Kart()
+Operador .     | Permite acceder a atributos/métodos de objeto | kart1.piloto = "Yoshi";
+null           | Ausencia de objeto en una referencia          | Kart kart3 = null;
+Visibilidad    | Controla acceso entre clases                  | public / private
+
