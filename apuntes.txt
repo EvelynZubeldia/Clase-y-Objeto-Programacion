@@ -7,6 +7,13 @@ Para estos apuntes hemos usado las presentaciones subidos al Canvas, y dos víde
     https://youtu.be/4gpKLeYEe_Y?si=SqSLL70aMgSAqSby
 
 
+
+Aquí tienes el enlace para la actividad de clase, en nuestro caso, un Kahoot:
+
+    https://create.kahoot.it/share/clase-y-objeto-programacion/89583937-6ef2-4dfb-9806-0739aa56d4ca
+
+
+
 1. FUNDAMENTOS DE LA PROGRAMACIÓN ORIENTADA A OBJETOS (POO)
 
     La Programación Orientada a Objetos (POO) es un paradigma que organiza el código 
